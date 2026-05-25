@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TravelMate AI Agent Demo</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="studio">
+      <section class="intro" aria-label="Project overview">
+        <p class="eyebrow">AI Agent Travel App Prototype</p>
+        <h1>TravelMate</h1>
+        <p class="intro-copy">
+          从“帮我排路线”升级为“理解我怎么旅行”的智能旅行搭子。
+        </p>
+        <div class="feature-grid">
+          <article>
+            <span>01</span>
+            <strong>Travel DNA</strong>
+            <p>根据收藏、停留、修改习惯生成可编辑旅行人格。</p>
+          </article>
+          <article>
+            <span>02</span>
+            <strong>Live Agent</strong>
+            <p>结合天气、排队、体力和营业状态实时重规划。</p>
+          </article>
+          <article>
+            <span>03</span>
+            <strong>Memory Log</strong>
+            <p>旅行后自动整理轨迹、照片和情绪记忆。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="demo-shell" aria-label="Interactive app demo">
+        <div class="phone" role="application" aria-label="TravelMate mobile app demo">
+          <div class="status-bar">
+            <span>9:41</span>
+            <span>TravelMate</span>
+            <span>82%</span>
+          </div>
+
+          <div class="screen active" id="screen-home">
+            <header class="app-header">
+              <div>
+                <span class="muted">Location</span>
+                <h2>首尔</h2>
+              </div>
+              <button class="icon-button" type="button" aria-label="Notifications">!</button>
+            </header>
+
+            <label class="search-box">
+              <span>Search</span>
+              <input id="tripGoal" value="3天巷子咖啡与夜景" aria-label="Travel goal" />
+              <button id="generatePlan" type="button">AI生成</button>
+            </label>
+
+            <div class="hero-card">
+              <div class="hero-art" aria-hidden="true">
+                <div class="sun"></div>
+                <div class="hill hill-a"></div>
+                <div class="hill hill-b"></div>
+                <div class="tower"></div>
+                <div class="route route-a"></div>
+                <div class="route route-b"></div>
+              </div>
+              <div class="hero-content">
+                <span class="pill dark">Travel DNA 82%</span>
+                <h3>像你会做出的路线</h3>
+                <p>AI 发现你偏好小店、低排队、黄昏拍照和可步行街区。</p>
+              </div>
+            </div>
+
+            <div class="section-title">
+              <h3>今日 Agent 建议</h3>
+              <span>实时</span>
+            </div>
+            <div class="agent-card">
+              <div class="agent-orb">AI</div>
+              <div>
+                <strong id="agentSuggestion">弘大热门餐厅排队约 65 分钟，建议先去延南洞咖啡。</strong>
+                <p>预计少走 1.2 公里，并保留 18:20 汉江日落时间。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="screen" id="screen-dna">
+            <header class="app-header compact">
+              <div>
+                <span class="muted">Profile</span>
+                <h2>Travel DNA</h2>
+              </div>
+              <span class="score">82</span>
+            </header>
+
+            <section class="dna-panel">
+              <h3>AI 猜测</h3>
+              <p>你更喜欢隐藏巷子小店、城市漫游和傍晚拍照。</p>
+              <div class="dna-list">
+                <label>隐藏小店 <input type="range" min="0" max="100" value="86" /></label>
+                <label>预算优先 <input type="range" min="0" max="100" value="54" /></label>
+                <label>出片地点 <input type="range" min="0" max="100" value="72" /></label>
+                <label>夜生活 <input type="range" min="0" max="100" value="28" /></label>
+              </div>
+            </section>
+
+            <section class="memory-card">
+              <span class="pill">长期记忆</span>
+              <h3>“去年大阪你收藏了 6 家巷子咖啡店。”</h3>
+              <p>这次首尔会优先推荐步行可达、评价稳定但不爆火的店。</p>
+            </section>
+          </div>
+
+          <div class="screen" id="screen-plan">
+            <header class="app-header compact">
+              <div>
+                <span class="muted">Itinerary</span>
+                <h2>首尔 3 天</h2>
+              </div>
+              <button class="text-button" id="replan" type="button">重规划</button>
+            </header>
+
+            <div class="map-card" aria-label="Route map">
+              <div class="map-grid"></div>
+              <div class="map-line"></div>
+              <span class="map-pin pin-a">1</span>
+              <span class="map-pin pin-b">2</span>
+              <span class="map-pin pin-c">3</span>
+              <div class="map-tip">节约 75 min</div>
+            </div>
+
+            <div class="tabs">
+              <button class="active" type="button">DAY 1</button>
+              <button type="button">DAY 2</button>
+              <button type="button">DAY 3</button>
+            </div>
+
+            <ol class="timeline" id="timeline">
+              <li><span>10:30</span><strong>延南洞安静咖啡</strong><p>休息 35 分钟，避开主街人流。</p></li>
+              <li><span>13:00</span><strong>弘大独立书店</strong><p>与你收藏的“城市漫游”偏好匹配。</p></li>
+              <li><span>18:20</span><strong>汉江日落</strong><p>最佳拍照时间，步行强度低。</p></li>
+            </ol>
+          </div>
+
+          <div class="screen" id="screen-agent">
+            <header class="app-header compact">
+              <div>
+                <span class="muted">Live</span>
+                <h2>动态 Agent</h2>
+              </div>
+              <span class="live-dot">Live</span>
+            </header>
+
+            <section class="signal-grid">
+              <article><span>排队</span><strong>65min</strong></article>
+              <article><span>步行</span><strong>2.5h</strong></article>
+              <article><span>天气</span><strong>小雨</strong></article>
+              <article><span>情绪</span><strong id="moodState">疲劳?</strong></article>
+            </section>
+
+            <div class="chat">
+              <p class="bubble ai">我发现你连续打开地图，步行也超过 2.5 小时。要不要把购物街改成附近安静咖啡店？</p>
+              <p class="bubble user">效率优先，但想保留汉江日落。</p>
+              <p class="bubble ai" id="agentReply">已保留日落，改为 20 分钟休息 + 地铁换乘。</p>
+            </div>
+
+            <div class="choice-row">
+              <button data-mood="状态很好" type="button">状态很好</button>
+              <button data-mood="太累了" type="button">太累了</button>
+              <button data-mood="想吃东西" type="button">想吃东西</button>
+            </div>
+          </div>
+
+          <div class="screen" id="screen-log">
+            <header class="app-header compact">
+              <div>
+                <span class="muted">Memory</span>
+                <h2>AI 旅行日志</h2>
+              </div>
+              <button class="text-button" type="button">导出</button>
+            </header>
+
+            <div class="journal-cover">
+              <span>Seoul Day 1</span>
+              <h3>一条更像你的首尔路线</h3>
+            </div>
+
+            <section class="log-stats">
+              <article><strong>8.6km</strong><span>轨迹</span></article>
+              <article><strong>12</strong><span>照片</span></article>
+              <article><strong>3</strong><span>记忆点</span></article>
+            </section>
+
+            <div class="story-card">
+              <h3>AI 草稿</h3>
+              <p>你把热门景点让给了日落，把省下的等待时间换成了一家安静咖啡店。今天的关键词是：慢、雨、蓝色时刻。</p>
+            </div>
+          </div>
+
+          <nav class="bottom-nav" aria-label="App navigation">
+            <button class="active" data-screen="home" type="button">首页</button>
+            <button data-screen="dna" type="button">画像</button>
+            <button data-screen="plan" type="button">行程</button>
+            <button data-screen="agent" type="button">Agent</button>
+            <button data-screen="log" type="button">日志</button>
+          </nav>
+        </div>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
