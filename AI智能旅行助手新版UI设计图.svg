@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="980" viewBox="0 0 1560 980">
+  <defs>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #17202a; }
+      .muted { fill: #6f7782; font-size: 18px; }
+      .title { font-size: 56px; font-weight: 800; }
+      .h2 { font-size: 28px; font-weight: 800; }
+      .h3 { font-size: 20px; font-weight: 800; }
+      .body { font-size: 16px; fill: #6f7782; }
+      .small { font-size: 13px; fill: #6f7782; font-weight: 700; }
+      .phone { fill: #f5f8fb; stroke: #10151c; stroke-width: 10; }
+      .card { fill: #ffffff; filter: url(#shadow); }
+      .blue { fill: #3b7dd8; }
+      .coral { fill: #ff6b6b; }
+      .mint { fill: #54bfa6; }
+      .amber { fill: #fff4d7; stroke: #f5b84b; stroke-width: 1.4; }
+      .soft { fill: #eef4fa; }
+      .white { fill: #ffffff; }
+      .pillText { fill: #ffffff; font-size: 13px; font-weight: 800; }
+      .nav { fill: #ffffff; opacity: .96; }
+    </style>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#21344e" flood-opacity=".12"/>
+    </filter>
+  </defs>
+
+  <rect width="1560" height="980" fill="#edf3f8"/>
+  <text x="70" y="96" class="title">AI智能旅行助手 · 新版 UI 设计图</text>
+  <text x="72" y="136" class="muted">核心更新：追问式澄清、活体行程、多人冲突协调、隐私分级、旅行画像记忆。</text>
+
+  <g transform="translate(70 190)">
+    <rect width="290" height="92" rx="18" class="card"/>
+    <circle cx="42" cy="46" r="20" class="blue"/>
+    <text x="35" y="52" class="pillText">01</text>
+    <text x="78" y="39" class="h3">追问优于猜测</text>
+    <text x="78" y="66" class="body">确认画像后再生成路线</text>
+
+    <rect y="112" width="290" height="92" rx="18" class="card"/>
+    <circle cx="42" cy="158" r="20" class="mint"/>
+    <text x="35" y="164" class="pillText">02</text>
+    <text x="78" y="151" class="h3">活体行程</text>
+    <text x="78" y="178" class="body">实时感知并支持撤回</text>
+
+    <rect y="224" width="290" height="92" rx="18" class="card"/>
+    <circle cx="42" cy="270" r="20" class="coral"/>
+    <text x="35" y="276" class="pillText">03</text>
+    <text x="78" y="263" class="h3">关系润滑剂</text>
+    <text x="78" y="290" class="body">冲突可视化与投票</text>
+
+    <rect y="336" width="290" height="92" rx="18" class="card"/>
+    <circle cx="42" cy="382" r="20" fill="#17202a"/>
+    <text x="35" y="388" class="pillText">04</text>
+    <text x="78" y="375" class="h3">隐私分级</text>
+    <text x="78" y="402" class="body">口令分享与自动脱敏</text>
+  </g>
+
+  <g transform="translate(410 170)">
+    <rect width="214" height="458" rx="32" class="phone"/>
+    <text x="24" y="52" class="small">探索</text>
+    <text x="24" y="82" class="h2">青岛三日</text>
+    <rect x="20" y="106" width="174" height="54" rx="16" class="card"/>
+    <text x="34" y="130" class="small">说说你的旅行想法</text>
+    <text x="34" y="149" font-size="13" font-weight="800">轻松一点</text>
+    <rect x="20" y="176" width="174" height="112" rx="18" class="blue"/>
+    <text x="34" y="208" class="pillText">旅行性格诊断</text>
+    <text x="34" y="238" fill="#fff" font-size="18" font-weight="800">慢节奏 · 摄影控</text>
+    <text x="34" y="262" fill="#eaf2fc" font-size="13">先确认需求再生成</text>
+    <rect x="20" y="310" width="80" height="86" rx="16" class="card"/>
+    <rect x="30" y="322" width="60" height="38" rx="10" class="mint"/>
+    <text x="31" y="380" font-size="13" font-weight="800">海边慢游</text>
+    <rect x="114" y="310" width="80" height="86" rx="16" class="card"/>
+    <rect x="124" y="322" width="60" height="38" rx="10" class="coral"/>
+    <text x="125" y="380" font-size="13" font-weight="800">老城咖啡</text>
+    <rect x="0" y="394" width="214" height="64" rx="0" class="nav"/>
+    <circle cx="107" cy="398" r="26" class="coral"/>
+    <text x="99" y="403" class="pillText">AI</text>
+  </g>
+
+  <g transform="translate(650 170)">
+    <rect width="214" height="458" rx="32" class="phone"/>
+    <text x="24" y="52" class="small">Clarifier Agent</text>
+    <text x="24" y="82" class="h2">需求梳理官</text>
+    <rect x="48" y="106" width="146" height="42" rx="16" class="blue"/>
+    <text x="62" y="132" fill="#fff" font-size="13">想去青岛玩3天</text>
+    <rect x="20" y="164" width="174" height="184" rx="18" class="card"/>
+    <rect x="34" y="184" width="68" height="24" rx="12" class="soft"/>
+    <text x="45" y="201" class="small">第1/4轮</text>
+    <text x="34" y="235" class="h3">这次和谁去？</text>
+    <rect x="34" y="254" width="146" height="28" rx="10" class="soft"/>
+    <text x="50" y="273" font-size="13">朋友结伴</text>
+    <rect x="34" y="290" width="146" height="28" rx="10" class="blue"/>
+    <text x="50" y="309" fill="#fff" font-size="13">带家人</text>
+    <rect x="20" y="366" width="174" height="38" rx="14" class="card"/>
+    <text x="34" y="390" font-size="13" font-weight="800">确认后生成三套方案</text>
+  </g>
+
+  <g transform="translate(890 170)">
+    <rect width="214" height="458" rx="32" class="phone"/>
+    <text x="24" y="52" class="small">Designer + Companion</text>
+    <text x="24" y="82" class="h2">活体行程</text>
+    <rect x="20" y="104" width="174" height="76" rx="18" class="amber"/>
+    <text x="34" y="130" fill="#9a6100" font-size="13" font-weight="800">实时提醒</text>
+    <text x="34" y="154" font-size="15" font-weight="800">栈桥排队40分钟</text>
+    <rect x="20" y="196" width="174" height="208" rx="18" class="card"/>
+    <text x="34" y="224" font-size="15" font-weight="800">Day 1 · 5月25日</text>
+    <circle cx="40" cy="256" r="7" class="blue"/>
+    <text x="58" y="262" font-size="13">09:20 天主教堂</text>
+    <circle cx="40" cy="300" r="7" class="blue"/>
+    <text x="58" y="306" font-size="13">11:10 栈桥</text>
+    <circle cx="40" cy="344" r="7" class="blue"/>
+    <text x="58" y="350" font-size="13">16:10 信号山</text>
+    <rect x="34" y="372" width="124" height="16" rx="8" class="coral"/>
+  </g>
+
+  <g transform="translate(1130 170)">
+    <rect width="214" height="458" rx="32" class="phone"/>
+    <text x="24" y="52" class="small">多人协作</text>
+    <text x="24" y="82" class="h2">5823 7619</text>
+    <circle cx="42" cy="118" r="20" class="blue"/>
+    <circle cx="86" cy="118" r="20" class="mint"/>
+    <circle cx="130" cy="118" r="20" class="coral"/>
+    <rect x="20" y="160" width="174" height="158" rx="18" class="card"/>
+    <text x="34" y="190" fill="#9a6100" font-size="13" font-weight="800">AI发现3个潜在冲突</text>
+    <text x="34" y="222" class="h3">饮食偏好冲突</text>
+    <rect x="34" y="240" width="146" height="28" rx="10" class="soft"/>
+    <text x="48" y="259" font-size="13">你：海鲜爱好者</text>
+    <rect x="34" y="274" width="146" height="28" rx="10" class="soft"/>
+    <text x="48" y="293" font-size="13">小李：不吃海鲜</text>
+    <rect x="20" y="338" width="174" height="66" rx="18" class="card"/>
+    <text x="34" y="366" font-size="14" font-weight="800">投票：去崂山吗？</text>
+    <rect x="34" y="378" width="70" height="16" rx="8" class="blue"/>
+    <rect x="112" y="378" width="42" height="16" rx="8" class="mint"/>
+  </g>
+
+  <g transform="translate(650 660)">
+    <rect width="214" height="250" rx="32" class="phone"/>
+    <text x="24" y="52" class="small">我的</text>
+    <text x="24" y="82" class="h2">旅行画像</text>
+    <circle cx="64" cy="134" r="42" fill="none" stroke="#3b7dd8" stroke-width="14"/>
+    <circle cx="64" cy="134" r="24" fill="#fff"/>
+    <text x="116" y="122" class="h3">小众目的地</text>
+    <text x="116" y="148" class="body">记忆学习</text>
+    <rect x="20" y="190" width="174" height="42" rx="14" class="blue"/>
+    <text x="48" y="217" class="pillText">三级共享权限</text>
+  </g>
+</svg>

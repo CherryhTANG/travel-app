@@ -3,207 +3,255 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>TravelMate AI Agent Demo</title>
+    <title>AI智能旅行助手新版 UI Demo</title>
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
     <main class="studio">
-      <section class="intro" aria-label="Project overview">
-        <p class="eyebrow">AI Agent Travel App Prototype</p>
-        <h1>TravelMate</h1>
-        <p class="intro-copy">
-          从“帮我排路线”升级为“理解我怎么旅行”的智能旅行搭子。
+      <section class="brief" aria-label="新版设计逻辑">
+        <p class="eyebrow">Empathic AI Travel Companion</p>
+        <h1>AI智能旅行助手</h1>
+        <p class="brief-copy">
+          从“替你规划”升级为“陪你决策”：先追问、再生成、行中可调整，多人旅行也能被温柔协调。
         </p>
-        <div class="feature-grid">
+        <div class="logic-grid">
           <article>
             <span>01</span>
-            <strong>Travel DNA</strong>
-            <p>根据收藏、停留、修改习惯生成可编辑旅行人格。</p>
+            <strong>追问优于猜测</strong>
+            <p>选择题式澄清需求，确认画像后再生成行程。</p>
           </article>
           <article>
             <span>02</span>
-            <strong>Live Agent</strong>
-            <p>结合天气、排队、体力和营业状态实时重规划。</p>
+            <strong>活体行程</strong>
+            <p>结合天气、人流、体力状态主动建议，并保留撤回窗口。</p>
           </article>
           <article>
             <span>03</span>
-            <strong>Memory Log</strong>
-            <p>旅行后自动整理轨迹、照片和情绪记忆。</p>
+            <strong>关系润滑剂</strong>
+            <p>识别同行人偏好冲突，给出折中方案与轻量投票。</p>
+          </article>
+          <article>
+            <span>04</span>
+            <strong>隐私分级共享</strong>
+            <p>仅自己、旅伴可见、公开脱敏三种权限一键切换。</p>
           </article>
         </div>
       </section>
 
-      <section class="demo-shell" aria-label="Interactive app demo">
-        <div class="phone" role="application" aria-label="TravelMate mobile app demo">
+      <section class="demo-shell" aria-label="手机端交互原型">
+        <div class="phone" role="application" aria-label="AI智能旅行助手手机原型">
           <div class="status-bar">
             <span>9:41</span>
-            <span>TravelMate</span>
+            <strong>TravelMate</strong>
             <span>82%</span>
           </div>
 
-          <div class="screen active" id="screen-home">
+          <section class="screen active" id="screen-explore" aria-label="探索">
             <header class="app-header">
               <div>
-                <span class="muted">Location</span>
-                <h2>首尔</h2>
+                <span class="muted">正在探索</span>
+                <h2>青岛三日</h2>
               </div>
-              <button class="icon-button" type="button" aria-label="Notifications">!</button>
+              <button class="icon-button" type="button" aria-label="通知">!</button>
             </header>
 
             <label class="search-box">
-              <span>Search</span>
-              <input id="tripGoal" value="3天巷子咖啡与夜景" aria-label="Travel goal" />
-              <button id="generatePlan" type="button">AI生成</button>
+              <span>说说你的旅行想法</span>
+              <input id="tripGoal" value="想去青岛玩3天，节奏轻松一点" aria-label="旅行想法" />
+              <button id="startClarify" type="button">开始</button>
             </label>
 
-            <div class="hero-card">
-              <div class="hero-art" aria-hidden="true">
-                <div class="sun"></div>
-                <div class="hill hill-a"></div>
-                <div class="hill hill-b"></div>
-                <div class="tower"></div>
-                <div class="route route-a"></div>
-                <div class="route route-b"></div>
+            <article class="profile-card">
+              <div>
+                <span class="tag solid">旅行性格诊断</span>
+                <h3>慢节奏 · 美食猎手 · 摄影控</h3>
+                <p>AI 会先确认同行人、体力、饮食和偏好，再进入生成阶段。</p>
               </div>
-              <div class="hero-content">
-                <span class="pill dark">Travel DNA 82%</span>
-                <h3>像你会做出的路线</h3>
-                <p>AI 发现你偏好小店、低排队、黄昏拍照和可步行街区。</p>
-              </div>
-            </div>
+              <button class="secondary-action" data-screen="chat" type="button">重新梳理</button>
+            </article>
 
             <div class="section-title">
-              <h3>今日 Agent 建议</h3>
-              <span>实时</span>
+              <h3>灵感行程卡</h3>
+              <span>可复制</span>
             </div>
-            <div class="agent-card">
-              <div class="agent-orb">AI</div>
-              <div>
-                <strong id="agentSuggestion">弘大热门餐厅排队约 65 分钟，建议先去延南洞咖啡。</strong>
-                <p>预计少走 1.2 公里，并保留 18:20 汉江日落时间。</p>
-              </div>
+            <div class="inspiration-grid">
+              <article class="inspiration-card">
+                <img src="./UI参考1.jpg" alt="海边城市旅行参考图" />
+                <div>
+                  <strong>海边慢游路线</strong>
+                  <p>3天 · 低步行 · 日落拍照</p>
+                </div>
+              </article>
+              <article class="inspiration-card">
+                <img src="./UI参考2.jpg" alt="旅行助手界面参考图" />
+                <div>
+                  <strong>老城咖啡地图</strong>
+                  <p>2天 · 小店 · 朋友结伴</p>
+                </div>
+              </article>
             </div>
-          </div>
 
-          <div class="screen" id="screen-dna">
+            <div class="quick-row">
+              <button type="button">周末去哪儿</button>
+              <button type="button">带娃出行</button>
+              <button type="button">闺蜜打卡</button>
+              <button type="button">一人游</button>
+            </div>
+          </section>
+
+          <section class="screen" id="screen-chat" aria-label="AI对话">
             <header class="app-header compact">
               <div>
-                <span class="muted">Profile</span>
-                <h2>Travel DNA</h2>
+                <span class="muted">Clarifier Agent</span>
+                <h2>需求梳理官</h2>
               </div>
-              <span class="score">82</span>
+              <span class="agent-status">提问中</span>
             </header>
 
-            <section class="dna-panel">
-              <h3>AI 猜测</h3>
-              <p>你更喜欢隐藏巷子小店、城市漫游和傍晚拍照。</p>
-              <div class="dna-list">
-                <label>隐藏小店 <input type="range" min="0" max="100" value="86" /></label>
-                <label>预算优先 <input type="range" min="0" max="100" value="54" /></label>
-                <label>出片地点 <input type="range" min="0" max="100" value="72" /></label>
-                <label>夜生活 <input type="range" min="0" max="100" value="28" /></label>
-              </div>
-            </section>
+            <div class="chat-thread" id="chatThread">
+              <p class="bubble user">想去青岛玩3天，节奏轻松一点。</p>
+              <article class="question-card">
+                <span class="tag">第 1 / 4 轮</span>
+                <h3 id="questionTitle">这次和谁一起去？</h3>
+                <div class="option-grid" id="optionGrid"></div>
+                <button id="skipQuestion" class="ghost-action" type="button">跳过</button>
+              </article>
+            </div>
 
-            <section class="memory-card">
-              <span class="pill">长期记忆</span>
-              <h3>“去年大阪你收藏了 6 家巷子咖啡店。”</h3>
-              <p>这次首尔会优先推荐步行可达、评价稳定但不爆火的店。</p>
-            </section>
-          </div>
+            <article class="summary-card" id="needSummary" hidden>
+              <span class="tag solid">需求画像已确认</span>
+              <h3>朋友结伴 · 正常走走停停 · 当地特色 · 放松拍照</h3>
+              <p>Designer Agent 将生成高效打卡型、深度体验型、轻松度假型三套方案。</p>
+              <button id="generateItinerary" class="primary-action" type="button">开始生成行程</button>
+            </article>
+          </section>
 
-          <div class="screen" id="screen-plan">
+          <section class="screen" id="screen-trip" aria-label="行程">
             <header class="app-header compact">
               <div>
-                <span class="muted">Itinerary</span>
-                <h2>首尔 3 天</h2>
+                <span class="muted">Designer + Companion</span>
+                <h2>活体行程</h2>
               </div>
-              <button class="text-button" id="replan" type="button">重规划</button>
+              <button class="secondary-action" id="replan" type="button">一键调整</button>
             </header>
 
-            <div class="map-card" aria-label="Route map">
-              <div class="map-grid"></div>
-              <div class="map-line"></div>
-              <span class="map-pin pin-a">1</span>
-              <span class="map-pin pin-b">2</span>
-              <span class="map-pin pin-c">3</span>
-              <div class="map-tip">节约 75 min</div>
+            <article class="agent-workflow">
+              <div class="workflow-step done">需求</div>
+              <div class="workflow-step done">交通</div>
+              <div class="workflow-step done">住宿</div>
+              <div class="workflow-step active">预算</div>
+            </article>
+
+            <article class="live-alert" id="liveAlert">
+              <span>实时提醒</span>
+              <h3>栈桥当前排队约 40 分钟</h3>
+              <p>建议先去天主教堂，再回栈桥。预计节省 55 分钟，并保留信号山日落窗口。</p>
+              <div class="action-row">
+                <button id="acceptReplan" class="primary-action" type="button">采纳调整</button>
+                <button class="ghost-action" type="button">坚持原计划</button>
+              </div>
+            </article>
+
+            <div class="day-card">
+              <div class="day-header">
+                <strong>Day 1 · 5月25日</strong>
+                <span>晴 22°C</span>
+              </div>
+              <ol class="timeline" id="timeline">
+                <li><span>09:00</span><strong>栈桥</strong><p>步行15分钟 · 人流中等 · 问AI</p></li>
+                <li><span>11:00</span><strong>天主教堂</strong><p>打车10分钟 · 拍照窗口稳定</p></li>
+                <li><span>12:30</span><strong>白玉餐厅</strong><p>本地人推荐 · 人均45元</p></li>
+                <li><span>16:00</span><strong>信号山公园</strong><p>体力指数中等 · 看日落</p></li>
+              </ol>
+              <div class="budget-control">
+                <label for="budgetRange">预算调节</label>
+                <input id="budgetRange" type="range" min="300" max="900" value="520" />
+                <strong id="budgetValue">人均 520 元/天</strong>
+              </div>
             </div>
+          </section>
 
-            <div class="tabs">
-              <button class="active" type="button">DAY 1</button>
-              <button type="button">DAY 2</button>
-              <button type="button">DAY 3</button>
-            </div>
-
-            <ol class="timeline" id="timeline">
-              <li><span>10:30</span><strong>延南洞安静咖啡</strong><p>休息 35 分钟，避开主街人流。</p></li>
-              <li><span>13:00</span><strong>弘大独立书店</strong><p>与你收藏的“城市漫游”偏好匹配。</p></li>
-              <li><span>18:20</span><strong>汉江日落</strong><p>最佳拍照时间，步行强度低。</p></li>
-            </ol>
-          </div>
-
-          <div class="screen" id="screen-agent">
+          <section class="screen" id="screen-collab" aria-label="多人协作">
             <header class="app-header compact">
               <div>
-                <span class="muted">Live</span>
-                <h2>动态 Agent</h2>
+                <span class="muted">Designer Agent</span>
+                <h2>多人协作</h2>
               </div>
-              <span class="live-dot">Live</span>
+              <span class="share-code">5823 7619</span>
             </header>
 
-            <section class="signal-grid">
-              <article><span>排队</span><strong>65min</strong></article>
-              <article><span>步行</span><strong>2.5h</strong></article>
-              <article><span>天气</span><strong>小雨</strong></article>
-              <article><span>情绪</span><strong id="moodState">疲劳?</strong></article>
-            </section>
-
-            <div class="chat">
-              <p class="bubble ai">我发现你连续打开地图，步行也超过 2.5 小时。要不要把购物街改成附近安静咖啡店？</p>
-              <p class="bubble user">效率优先，但想保留汉江日落。</p>
-              <p class="bubble ai" id="agentReply">已保留日落，改为 20 分钟休息 + 地铁换乘。</p>
+            <div class="companions">
+              <span>我</span>
+              <span>小李</span>
+              <span>小王</span>
+              <button type="button">邀请</button>
             </div>
 
-            <div class="choice-row">
-              <button data-mood="状态很好" type="button">状态很好</button>
-              <button data-mood="太累了" type="button">太累了</button>
-              <button data-mood="想吃东西" type="button">想吃东西</button>
-            </div>
-          </div>
+            <article class="conflict-card">
+              <span class="tag warning">AI发现 3 个潜在冲突</span>
+              <h3>饮食偏好冲突</h3>
+              <div class="compare">
+                <p><strong>你</strong> 海鲜爱好者</p>
+                <p><strong>小李</strong> 不吃海鲜</p>
+              </div>
+              <p>建议 Day1 午餐选择白玉餐厅，保留海鲜与家常菜双菜单。</p>
+              <div class="action-row">
+                <button class="primary-action" type="button">接受</button>
+                <button class="ghost-action" type="button">换一家</button>
+              </div>
+            </article>
 
-          <div class="screen" id="screen-log">
+            <article class="vote-card">
+              <h3>投票：Day2 要不要去崂山？</h3>
+              <button class="vote-option" data-vote="want" type="button">想去 <span id="voteWant">2</span></button>
+              <button class="vote-option" data-vote="neutral" type="button">无所谓 <span id="voteNeutral">1</span></button>
+              <button class="vote-option" data-vote="no" type="button">不想去 <span id="voteNo">0</span></button>
+            </article>
+          </section>
+
+          <section class="screen" id="screen-me" aria-label="我的">
             <header class="app-header compact">
               <div>
-                <span class="muted">Memory</span>
-                <h2>AI 旅行日志</h2>
+                <span class="muted">旅行画像</span>
+                <h2>我的偏好</h2>
               </div>
-              <button class="text-button" type="button">导出</button>
+              <button class="secondary-action" type="button">重诊断</button>
             </header>
 
-            <div class="journal-cover">
-              <span>Seoul Day 1</span>
-              <h3>一条更像你的首尔路线</h3>
-            </div>
+            <article class="radar-card">
+              <div class="radar" aria-hidden="true">
+                <span></span>
+              </div>
+              <div>
+                <span class="tag solid">行为记忆</span>
+                <h3>小众目的地探索者</h3>
+                <p>你多次删除高排队景点，并收藏本地小店，系统会降低热门打卡权重。</p>
+              </div>
+            </article>
 
-            <section class="log-stats">
-              <article><strong>8.6km</strong><span>轨迹</span></article>
-              <article><strong>12</strong><span>照片</span></article>
-              <article><strong>3</strong><span>记忆点</span></article>
-            </section>
+            <article class="privacy-card">
+              <h3>共享权限</h3>
+              <div class="privacy-options">
+                <button class="active" data-privacy="仅自己：完整行程与私密备注只对本人可见。" type="button">仅自己</button>
+                <button data-privacy="旅伴可见：显示时间地点，隐藏个人备注与证件信息。" type="button">旅伴可见</button>
+                <button data-privacy="公开分享：自动脱敏酒店、航班与身份证信息。" type="button">公开分享</button>
+              </div>
+              <p id="privacyText">仅自己：完整行程与私密备注只对本人可见。</p>
+            </article>
 
-            <div class="story-card">
-              <h3>AI 草稿</h3>
-              <p>你把热门景点让给了日落，把省下的等待时间换成了一家安静咖啡店。今天的关键词是：慢、雨、蓝色时刻。</p>
-            </div>
-          </div>
+            <article class="story-card">
+              <span class="tag">旅行结束后</span>
+              <h3>自动生成实测行程卡</h3>
+              <p>系统会整理路线、照片与评价，生成可公开脱敏的青岛三日卡片。</p>
+            </article>
+          </section>
 
-          <nav class="bottom-nav" aria-label="App navigation">
-            <button class="active" data-screen="home" type="button">首页</button>
-            <button data-screen="dna" type="button">画像</button>
-            <button data-screen="plan" type="button">行程</button>
-            <button data-screen="agent" type="button">Agent</button>
-            <button data-screen="log" type="button">日志</button>
+          <nav class="bottom-nav" aria-label="底部导航">
+            <button class="active" data-screen="explore" type="button">探索</button>
+            <button data-screen="trip" type="button">行程</button>
+            <button class="ai-tab" data-screen="chat" type="button">AI</button>
+            <button data-screen="collab" type="button">协作</button>
+            <button data-screen="me" type="button">我的</button>
           </nav>
         </div>
       </section>
