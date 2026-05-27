@@ -3,256 +3,191 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AI智能旅行助手新版 UI Demo</title>
+    <title>TravelMate AI Agent App Prototype</title>
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <main class="studio">
-      <section class="brief" aria-label="新版设计逻辑">
-        <p class="eyebrow">Empathic AI Travel Companion</p>
-        <h1>AI智能旅行助手</h1>
-        <p class="brief-copy">
-          从“替你规划”升级为“陪你决策”：先追问、再生成、行中可调整，多人旅行也能被温柔协调。
+    <svg class="icon-sprite" aria-hidden="true">
+      <symbol id="nav-home-icon" viewBox="0 0 28 28">
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M13.8797 2.55908L3.56638 9.97208V25.4409H11.6152V19.5154H16.4242V25.4409H24.4334V9.96858L13.8797 2.55908Z" />
+      </symbol>
+      <symbol id="nav-trip-icon" viewBox="68 2 27 27">
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M81.5 17.7442C79.8024 17.7442 78.4209 16.3127 78.4209 14.5522C78.4209 12.7917 79.8024 11.359 81.5 11.359C83.1976 11.359 84.578 12.7917 84.578 14.5522C84.578 16.3127 83.1976 17.7442 81.5 17.7442ZM87.8158 7.42736C86.0934 5.58519 83.8501 4.57019 81.5 4.57019C79.1476 4.57019 76.9044 5.58519 75.1809 7.42852C73.4315 9.29986 72.4708 11.814 72.5461 14.327C72.7588 21.4484 80.8475 26.9935 81.1929 27.2257L81.4955 27.4299L81.8015 27.2292C82.1458 27.0029 90.2401 21.5919 90.4539 14.3259C90.5281 11.814 89.5663 9.29869 87.8158 7.42736Z" />
+      </symbol>
+      <symbol id="nav-vee-icon" viewBox="136 1 26 26">
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M149 2.625C142.728 2.625 137.625 7.728 137.625 14C137.625 20.272 142.728 25.375 149 25.375C155.272 25.375 160.375 20.272 160.375 14C160.375 7.728 155.272 2.625 149 2.625Z" />
+        <path d="M153.253 13.9116H155.003V12.1616H153.242L153.253 13.9116Z" fill="white" />
+        <path d="M145.824 18.4593H151.384V16.7093H147.174L149.429 9.06529L147.75 8.56946L145.159 17.3533L145.824 18.4593Z" fill="white" />
+        <path d="M142.225 13.9116H143.975V12.1616H142.213L142.225 13.9116Z" fill="white" />
+      </symbol>
+      <symbol id="nav-share-icon" viewBox="202 2 29 24">
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M228.984 19.3304C228.162 16.6634 225.986 15.1374 222.999 15.1374H222.977C221.76 15.1257 220.672 15.38 219.754 15.8665C222.316 16.7194 224.215 18.6117 225.089 21.2892C226.476 21.0897 227.682 20.6475 228.749 19.972L229.101 19.7399L228.984 19.3304Z" />
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M221.046 13.1231C221.622 13.4556 222.273 13.6435 222.977 13.6435C225.186 13.6435 226.978 11.7838 226.978 9.49362C226.978 7.21512 225.186 5.35545 222.977 5.35545C222.54 5.35545 222.123 5.43362 221.728 5.56545C222.304 6.52912 222.635 7.66778 222.635 8.87412C222.635 10.5121 222.048 11.995 221.046 13.1231Z" />
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M213.193 15.8451C212.296 15.3807 211.24 15.1369 210.045 15.1369H210.002C207.015 15.1369 204.839 16.6641 204.027 19.3299L203.899 19.7394L204.251 19.9716C205.265 20.6144 206.461 21.0449 207.794 21.2666C208.679 18.5786 210.611 16.6746 213.193 15.8451Z" />
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M210.024 13.6431C210.728 13.6431 211.378 13.4553 211.956 13.1228C210.952 11.9946 210.365 10.5118 210.365 8.87376C210.365 7.66859 210.696 6.52876 211.273 5.56626C210.878 5.43326 210.462 5.3551 210.024 5.3551C207.816 5.3551 206.022 7.21476 206.022 9.49326C206.022 11.7846 207.816 13.6431 210.024 13.6431Z" />
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M216.462 16.454C216.444 16.454 216.427 16.454 216.41 16.454C212.569 16.454 209.769 18.4116 208.727 21.8288L208.601 22.2418L208.958 22.4681C210.992 23.7538 213.422 24.3791 216.386 24.3791H216.482C219.449 24.3791 221.88 23.7538 223.914 22.4681L224.272 22.2418L224.146 21.8288C223.103 18.4116 220.304 16.454 216.462 16.454Z" />
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M216.5 14.1384C219.297 14.1384 221.572 11.7794 221.572 8.87902C221.572 5.97985 219.297 3.62085 216.5 3.62085C213.703 3.62085 211.429 5.97985 211.429 8.87902C211.429 11.7794 213.703 14.1384 216.5 14.1384Z" />
+      </symbol>
+      <symbol id="nav-personality-icon" viewBox="270 2 28 24">
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M289.123 13.5863C287.973 15.5627 286.05 16.7807 284.091 16.7807C284.036 16.7807 283.981 16.7807 283.925 16.7807C281.996 16.7807 280.073 15.5627 278.923 13.5863L278.482 12.8303L279.995 11.9495L280.435 12.7055C281.1 13.8477 282.367 15.0902 284.008 15.0295C285.661 15.0808 286.946 13.8488 287.611 12.7055L288.051 11.9495L289.563 12.8303L289.123 13.5863ZM290.347 3.93216C287.9 3.1435 285.673 3.80033 284 5.78133C282.326 3.80033 280.099 3.1435 277.652 3.93216C274.565 4.92733 272.639 7.718 272.625 11.2133C272.596 17.203 278.36 21.8953 283.764 24.2882L284.001 24.3932L284.238 24.2882C289.641 21.8942 295.404 17.2018 295.375 11.2122C295.361 7.71683 293.435 4.92733 290.347 3.93216Z" />
+      </symbol>
+      <symbol id="trip-list-icon" viewBox="0 0 30 30">
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M20.9188 4.80625V2.65625H19.0438V8.34375H17.7938V4.80625H11.5813V2.65625H9.70625V8.34375H8.45625V4.80625H3.96875V11.2187H26.0312V4.80625H20.9188Z" />
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M10.8063 20.2312V22.1062H8.93125L8.91875 20.2312H10.8063ZM10.8063 15.7437V17.6187H8.93125L8.91875 15.7437H10.8063ZM15.9437 20.2312V22.1062H14.0687L14.0562 20.2312H15.9437ZM15.9437 15.7437V17.6187H14.0687L14.0562 15.7437H15.9437ZM21.0813 20.2312V22.1062H19.2063L19.1938 20.2312H21.0813ZM21.0813 15.7437V17.6187H19.2063L19.1938 15.7437H21.0813ZM3.96875 27.3437H26.0312V13.0937H3.96875V27.3437Z" />
+      </symbol>
+      <symbol id="trip-map-icon" viewBox="157 1 28 28">
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M173.655 17.6537L166.86 19.14L168.348 12.3462L175.14 10.8587L173.655 17.6537ZM171 2.8125C164.28 2.8125 158.812 8.28 158.812 15C158.812 21.72 164.28 27.1875 171 27.1875C177.72 27.1875 183.188 21.72 183.188 15C183.188 8.28 177.72 2.8125 171 2.8125Z" />
+      </symbol>
+      <symbol id="trip-budget-icon" viewBox="311 0 30 30">
+        <path d="M329.525 1.89375C329.975 1.8825 330.465 1.875 331 1.875C331 1.875 331.625 3.125 331.625 6.875C331.625 7.02813 331.624 7.1775 331.622 7.3225C333.567 8.31875 335.056 9.97313 335.886 12.0331C336.443 11.9561 337.004 11.9059 337.566 11.8825C338.359 11.8537 338.984 12.4512 339.045 13.2444C339.089 13.8256 339.125 14.6125 339.125 15.625C339.125 16.6375 339.089 17.4237 339.045 18.0062C338.985 18.7981 338.359 19.3963 337.566 19.3675C337.136 19.3506 336.708 19.3169 336.282 19.2663C335.924 20.6381 335.296 21.8712 334.446 22.905C334.814 23.7056 335.167 24.5128 335.506 25.3262C335.809 26.0556 335.608 26.8975 334.978 27.3738C334.716 27.5719 334.444 27.7631 334.216 27.8938C333.984 28.0269 333.671 28.1681 333.36 28.2962C332.639 28.5937 331.821 28.3512 331.342 27.7344C330.949 27.2262 330.446 26.5656 329.922 25.8437C329.116 26.0696 328.285 26.1944 327.449 26.215C326.622 26.2375 325.724 26.25 324.75 26.25C323.776 26.25 322.878 26.2375 322.051 26.215C321.214 26.1944 320.383 26.0696 319.577 25.8437C319.114 26.4815 318.641 27.1118 318.157 27.7344C317.679 28.3512 316.861 28.5938 316.14 28.2969C315.847 28.1796 315.561 28.045 315.284 27.8938C315.019 27.7358 314.765 27.5621 314.521 27.3738C313.891 26.8975 313.69 26.0556 313.994 25.3262C314.268 24.6694 314.638 23.8087 315.054 22.905C313.681 21.235 312.886 19.0437 312.876 16.5869C312.875 16.3621 312.875 16.1373 312.876 15.9125C312.898 10.5381 316.679 6.43187 322.051 6.285C322.878 6.2625 323.776 6.25 324.75 6.25H324.784C325.057 3.77562 326.95 1.96375 329.525 1.89375Z" />
+        <path d="M318.188 11.5569C319.296 10.4425 320.864 9.7525 322.706 9.705C323.009 9.69673 323.312 9.6909 323.615 9.6875" />
+        <path d="M330.375 11.25V11.875" />
+        <path d="M315.464 8.74998C313.766 8.74998 312.25 7.34061 312.25 5.60186C312.25 3.86311 313.766 2.45374 315.464 2.45374C317.072 2.45374 317.875 3.31186 317.875 4.17061" />
+      </symbol>
+    </svg>
+    <main class="showcase">
+      <section class="product-copy" aria-label="TravelMate App 介绍">
+        <p class="eyebrow">AI Agent Travel App</p>
+        <h1>VOYA</h1>
+        <p class="lead">
+          一站式AI Agent旅行APP
         </p>
-        <div class="logic-grid">
-          <article>
+
+        <div class="feature-list">
+          <button class="feature active" data-go="start" type="button">
             <span>01</span>
-            <strong>追问优于猜测</strong>
-            <p>选择题式澄清需求，确认画像后再生成行程。</p>
-          </article>
-          <article>
+            <strong>初始页</strong>
+            <p></p>
+          </button>
+          <button class="feature" data-go="home" type="button">
             <span>02</span>
-            <strong>活体行程</strong>
-            <p>结合天气、人流、体力状态主动建议，并保留撤回窗口。</p>
-          </article>
-          <article>
+            <strong>主页面</strong>
+            <p>Wander Ground作为UGC内容广场、Traveling Stamps记录个人旅行回忆</p>
+          </button>
+          <button class="feature" data-go="ask" type="button">
             <span>03</span>
-            <strong>关系润滑剂</strong>
-            <p>识别同行人偏好冲突，给出折中方案与轻量投票。</p>
-          </article>
-          <article>
+            <strong>Vee 输入页</strong>
+            <p>与VOYA的智能导游Vee交流，了解更适合自己的旅途安排</p>
+          </button>
+          <button class="feature" data-go="trip-map" type="button">
             <span>04</span>
-            <strong>隐私分级共享</strong>
-            <p>仅自己、旅伴可见、公开脱敏三种权限一键切换。</p>
-          </article>
+            <strong>行程三态</strong>
+            <p>智能安排路线，提供路线导航，自动读取消费数据进行记账方便旅行预算管理</p>
+          </button>
+          <button class="feature" data-go="personality" type="button">
+            <span>05</span>
+            <strong>个人性格页</strong>
+            <p>通过分析用户过往旅行数据，生成用户专属头衔，并据此推荐行程安排</p>
+          </button>
+          <button class="feature" data-go="share" type="button">
+            <span>06</span>
+            <strong>旅伴共享页</strong>
+            <p>可以与同行旅伴通过投票决定行程安排，AI分析同行者喜好推荐适合大家的地点，还可以共同记录旅行回忆</p>
+          </button>
         </div>
       </section>
 
-      <section class="demo-shell" aria-label="手机端交互原型">
-        <div class="phone" role="application" aria-label="AI智能旅行助手手机原型">
-          <div class="status-bar">
-            <span>9:41</span>
-            <strong>TravelMate</strong>
-            <span>82%</span>
+      <section class="phone-stage" aria-label="Figma 手机原型复刻">
+        <div class="device">
+          <div class="viewport">
+            <div class="figma-canvas" role="application" aria-label="TravelMate AI Agent App 高保真原型">
+              <section class="figma-page page-start active" id="page-start" aria-label="初始页">
+                <img class="start-vee" src="./assets/figma/start-vee-single.png" alt="旅行装扮的 Vee" />
+                <button class="voya-button" data-go="home" type="button">Let’s VOYA!</button>
+              </section>
+
+              <section class="figma-page page-home" id="page-home" aria-label="主页面">
+                <img class="home-screen-image" src="./主页面.png" alt="主页面主体内容" />
+                <button class="home-search-hotspot" data-go="ask" type="button" aria-label="和 Vee 聊聊旅行想法"></button>
+                <nav class="bottom-nav">
+                  <button class="active" data-go="home" type="button" aria-label="主页"><svg class="nav-icon"><use href="#nav-home-icon"></use></svg></button>
+                  <button data-go="trip-map" type="button" aria-label="行程"><svg class="nav-icon"><use href="#nav-trip-icon"></use></svg></button>
+                  <button data-go="ask" type="button" aria-label="Vee"><svg class="nav-icon"><use href="#nav-vee-icon"></use></svg></button>
+                  <button data-go="share" type="button" aria-label="旅伴共享"><svg class="nav-icon"><use href="#nav-share-icon"></use></svg></button>
+                  <button data-go="personality" type="button" aria-label="个人性格"><svg class="nav-icon"><use href="#nav-personality-icon"></use></svg></button>
+                </nav>
+              </section>
+
+              <section class="figma-page page-ask" id="page-ask" aria-label="Frame 3">
+                <img class="screen-image" src="./AI Agent页.png" alt="Vee 输入页主体内容" />
+                <button class="page-hotspot ask-back-hotspot" data-go="home" type="button" aria-label="返回主页"></button>
+                <button class="page-hotspot ask-input-hotspot" data-go="trip-map" type="button" aria-label="和 Vee 聊聊旅行想法"></button>
+              </section>
+
+              <section class="figma-page page-trip trip-state active-trip" id="page-trip-map" aria-label="行程页 路线状态">
+                <img class="screen-image" src="./行程页_导航.png" alt="行程页导航状态主体内容" />
+                <button class="page-hotspot trip-accept-hotspot" data-trip="list" type="button" aria-label="采纳调整"></button>
+                <div class="trip-tabs">
+                  <button data-trip="list" type="button" aria-label="行程列表"><svg class="trip-icon"><use href="#trip-list-icon"></use></svg></button>
+                  <button class="active" data-trip="map" type="button" aria-label="路线地图"><svg class="trip-icon"><use href="#trip-map-icon"></use></svg></button>
+                  <button data-trip="budget" type="button" aria-label="预算"><svg class="trip-icon trip-budget-icon"><use href="#trip-budget-icon"></use></svg></button>
+                </div>
+                <nav class="bottom-nav">
+                  <button data-go="home" type="button" aria-label="主页"><svg class="nav-icon"><use href="#nav-home-icon"></use></svg></button>
+                  <button class="active" data-go="trip-map" type="button" aria-label="行程"><svg class="nav-icon"><use href="#nav-trip-icon"></use></svg></button>
+                  <button data-go="ask" type="button" aria-label="Vee"><svg class="nav-icon"><use href="#nav-vee-icon"></use></svg></button>
+                  <button data-go="share" type="button" aria-label="旅伴共享"><svg class="nav-icon"><use href="#nav-share-icon"></use></svg></button>
+                  <button data-go="personality" type="button" aria-label="个人性格"><svg class="nav-icon"><use href="#nav-personality-icon"></use></svg></button>
+                </nav>
+              </section>
+
+              <section class="figma-page page-trip trip-state" id="page-trip-list" aria-label="行程页 列表状态">
+                <img class="screen-image" src="./行程页_路线.png" alt="行程页路线状态主体内容" />
+                <button class="page-hotspot trip-accept-hotspot" data-trip="list" type="button" aria-label="采纳调整"></button>
+                <div class="trip-tabs">
+                  <button class="active" data-trip="list" type="button" aria-label="行程列表"><svg class="trip-icon"><use href="#trip-list-icon"></use></svg></button>
+                  <button data-trip="map" type="button" aria-label="路线地图"><svg class="trip-icon"><use href="#trip-map-icon"></use></svg></button>
+                  <button data-trip="budget" type="button" aria-label="预算"><svg class="trip-icon trip-budget-icon"><use href="#trip-budget-icon"></use></svg></button>
+                </div>
+                <nav class="bottom-nav">
+                  <button data-go="home" type="button" aria-label="主页"><svg class="nav-icon"><use href="#nav-home-icon"></use></svg></button>
+                  <button class="active" data-go="trip-map" type="button" aria-label="行程"><svg class="nav-icon"><use href="#nav-trip-icon"></use></svg></button>
+                  <button data-go="ask" type="button" aria-label="Vee"><svg class="nav-icon"><use href="#nav-vee-icon"></use></svg></button>
+                  <button data-go="share" type="button" aria-label="旅伴共享"><svg class="nav-icon"><use href="#nav-share-icon"></use></svg></button>
+                  <button data-go="personality" type="button" aria-label="个人性格"><svg class="nav-icon"><use href="#nav-personality-icon"></use></svg></button>
+                </nav>
+              </section>
+
+              <section class="figma-page page-trip trip-state" id="page-trip-budget" aria-label="行程页 预算状态">
+                <img class="screen-image" src="./行程页_记账.png" alt="行程页记账状态主体内容" />
+                <button class="page-hotspot trip-accept-hotspot" data-trip="list" type="button" aria-label="采纳调整"></button>
+                <div class="trip-tabs">
+                  <button data-trip="list" type="button" aria-label="行程列表"><svg class="trip-icon"><use href="#trip-list-icon"></use></svg></button>
+                  <button data-trip="map" type="button" aria-label="路线地图"><svg class="trip-icon"><use href="#trip-map-icon"></use></svg></button>
+                  <button class="active" data-trip="budget" type="button" aria-label="预算"><svg class="trip-icon trip-budget-icon"><use href="#trip-budget-icon"></use></svg></button>
+                </div>
+                <nav class="bottom-nav">
+                  <button data-go="home" type="button" aria-label="主页"><svg class="nav-icon"><use href="#nav-home-icon"></use></svg></button>
+                  <button class="active" data-go="trip-map" type="button" aria-label="行程"><svg class="nav-icon"><use href="#nav-trip-icon"></use></svg></button>
+                  <button data-go="ask" type="button" aria-label="Vee"><svg class="nav-icon"><use href="#nav-vee-icon"></use></svg></button>
+                  <button data-go="share" type="button" aria-label="旅伴共享"><svg class="nav-icon"><use href="#nav-share-icon"></use></svg></button>
+                  <button data-go="personality" type="button" aria-label="个人性格"><svg class="nav-icon"><use href="#nav-personality-icon"></use></svg></button>
+                </nav>
+              </section>
+
+              <section class="figma-page page-personality" id="page-personality" aria-label="个人性格页">
+                <img class="screen-image" src="./个人性格页.png" alt="个人性格页主体内容" />
+                <nav class="bottom-nav">
+                  <button data-go="home" type="button" aria-label="主页"><svg class="nav-icon"><use href="#nav-home-icon"></use></svg></button>
+                  <button data-go="trip-map" type="button" aria-label="行程"><svg class="nav-icon"><use href="#nav-trip-icon"></use></svg></button>
+                  <button data-go="ask" type="button" aria-label="Vee"><svg class="nav-icon"><use href="#nav-vee-icon"></use></svg></button>
+                  <button data-go="share" type="button" aria-label="旅伴共享"><svg class="nav-icon"><use href="#nav-share-icon"></use></svg></button>
+                  <button class="active" data-go="personality" type="button" aria-label="个人性格"><svg class="nav-icon"><use href="#nav-personality-icon"></use></svg></button>
+                </nav>
+              </section>
+
+              <section class="figma-page page-share" id="page-share" aria-label="旅伴共享页">
+                <img class="share-screen-image" src="./旅伴共享页.png" alt="旅伴共享页主体内容" />
+                <nav class="bottom-nav">
+                  <button data-go="home" type="button" aria-label="主页"><svg class="nav-icon"><use href="#nav-home-icon"></use></svg></button>
+                  <button data-go="trip-map" type="button" aria-label="行程"><svg class="nav-icon"><use href="#nav-trip-icon"></use></svg></button>
+                  <button data-go="ask" type="button" aria-label="Vee"><svg class="nav-icon"><use href="#nav-vee-icon"></use></svg></button>
+                  <button class="active" data-go="share" type="button" aria-label="旅伴共享"><svg class="nav-icon"><use href="#nav-share-icon"></use></svg></button>
+                  <button data-go="personality" type="button" aria-label="个人性格"><svg class="nav-icon"><use href="#nav-personality-icon"></use></svg></button>
+                </nav>
+              </section>
+            </div>
           </div>
-
-          <section class="screen active" id="screen-explore" aria-label="探索">
-            <header class="app-header">
-              <div>
-                <span class="muted">正在探索</span>
-                <h2>青岛三日</h2>
-              </div>
-              <button class="icon-button" type="button" aria-label="通知">!</button>
-            </header>
-
-            <label class="search-box">
-              <span>说说你的旅行想法</span>
-              <input id="tripGoal" value="想去青岛玩3天，节奏轻松一点" aria-label="旅行想法" />
-              <button id="startClarify" type="button">开始</button>
-            </label>
-
-            <article class="profile-card">
-              <div>
-                <span class="tag solid">旅行性格诊断</span>
-                <h3>慢节奏 · 美食猎手 · 摄影控</h3>
-                <p>AI 会先确认同行人、体力、饮食和偏好，再进入生成阶段。</p>
-              </div>
-              <button class="secondary-action" data-screen="chat" type="button">重新梳理</button>
-            </article>
-
-            <div class="section-title">
-              <h3>灵感行程卡</h3>
-              <span>可复制</span>
-            </div>
-            <div class="inspiration-grid">
-              <article class="inspiration-card">
-                <img src="./UI参考1.jpg" alt="海边城市旅行参考图" />
-                <div>
-                  <strong>海边慢游路线</strong>
-                  <p>3天 · 低步行 · 日落拍照</p>
-                </div>
-              </article>
-              <article class="inspiration-card">
-                <img src="./UI参考2.jpg" alt="旅行助手界面参考图" />
-                <div>
-                  <strong>老城咖啡地图</strong>
-                  <p>2天 · 小店 · 朋友结伴</p>
-                </div>
-              </article>
-            </div>
-
-            <div class="quick-row">
-              <button type="button">周末去哪儿</button>
-              <button type="button">带娃出行</button>
-              <button type="button">闺蜜打卡</button>
-              <button type="button">一人游</button>
-            </div>
-          </section>
-
-          <section class="screen" id="screen-chat" aria-label="AI对话">
-            <header class="app-header compact">
-              <div>
-                <span class="muted">Clarifier Agent</span>
-                <h2>需求梳理官</h2>
-              </div>
-              <span class="agent-status">提问中</span>
-            </header>
-
-            <div class="chat-thread" id="chatThread">
-              <p class="bubble user">想去青岛玩3天，节奏轻松一点。</p>
-              <article class="question-card">
-                <span class="tag">第 1 / 4 轮</span>
-                <h3 id="questionTitle">这次和谁一起去？</h3>
-                <div class="option-grid" id="optionGrid"></div>
-                <button id="skipQuestion" class="ghost-action" type="button">跳过</button>
-              </article>
-            </div>
-
-            <article class="summary-card" id="needSummary" hidden>
-              <span class="tag solid">需求画像已确认</span>
-              <h3>朋友结伴 · 正常走走停停 · 当地特色 · 放松拍照</h3>
-              <p>Designer Agent 将生成高效打卡型、深度体验型、轻松度假型三套方案。</p>
-              <button id="generateItinerary" class="primary-action" type="button">开始生成行程</button>
-            </article>
-          </section>
-
-          <section class="screen" id="screen-trip" aria-label="行程">
-            <header class="app-header compact">
-              <div>
-                <span class="muted">Designer + Companion</span>
-                <h2>活体行程</h2>
-              </div>
-              <button class="secondary-action" id="replan" type="button">一键调整</button>
-            </header>
-
-            <article class="agent-workflow">
-              <div class="workflow-step done">需求</div>
-              <div class="workflow-step done">交通</div>
-              <div class="workflow-step done">住宿</div>
-              <div class="workflow-step active">预算</div>
-            </article>
-
-            <article class="live-alert" id="liveAlert">
-              <span>实时提醒</span>
-              <h3>栈桥当前排队约 40 分钟</h3>
-              <p>建议先去天主教堂，再回栈桥。预计节省 55 分钟，并保留信号山日落窗口。</p>
-              <div class="action-row">
-                <button id="acceptReplan" class="primary-action" type="button">采纳调整</button>
-                <button class="ghost-action" type="button">坚持原计划</button>
-              </div>
-            </article>
-
-            <div class="day-card">
-              <div class="day-header">
-                <strong>Day 1 · 5月25日</strong>
-                <span>晴 22°C</span>
-              </div>
-              <ol class="timeline" id="timeline">
-                <li><span>09:00</span><strong>栈桥</strong><p>步行15分钟 · 人流中等 · 问AI</p></li>
-                <li><span>11:00</span><strong>天主教堂</strong><p>打车10分钟 · 拍照窗口稳定</p></li>
-                <li><span>12:30</span><strong>白玉餐厅</strong><p>本地人推荐 · 人均45元</p></li>
-                <li><span>16:00</span><strong>信号山公园</strong><p>体力指数中等 · 看日落</p></li>
-              </ol>
-              <div class="budget-control">
-                <label for="budgetRange">预算调节</label>
-                <input id="budgetRange" type="range" min="300" max="900" value="520" />
-                <strong id="budgetValue">人均 520 元/天</strong>
-              </div>
-            </div>
-          </section>
-
-          <section class="screen" id="screen-collab" aria-label="多人协作">
-            <header class="app-header compact">
-              <div>
-                <span class="muted">Designer Agent</span>
-                <h2>多人协作</h2>
-              </div>
-              <span class="share-code">5823 7619</span>
-            </header>
-
-            <div class="companions">
-              <span>我</span>
-              <span>小李</span>
-              <span>小王</span>
-              <button type="button">邀请</button>
-            </div>
-
-            <article class="conflict-card">
-              <span class="tag warning">AI发现 3 个潜在冲突</span>
-              <h3>饮食偏好冲突</h3>
-              <div class="compare">
-                <p><strong>你</strong> 海鲜爱好者</p>
-                <p><strong>小李</strong> 不吃海鲜</p>
-              </div>
-              <p>建议 Day1 午餐选择白玉餐厅，保留海鲜与家常菜双菜单。</p>
-              <div class="action-row">
-                <button class="primary-action" type="button">接受</button>
-                <button class="ghost-action" type="button">换一家</button>
-              </div>
-            </article>
-
-            <article class="vote-card">
-              <h3>投票：Day2 要不要去崂山？</h3>
-              <button class="vote-option" data-vote="want" type="button">想去 <span id="voteWant">2</span></button>
-              <button class="vote-option" data-vote="neutral" type="button">无所谓 <span id="voteNeutral">1</span></button>
-              <button class="vote-option" data-vote="no" type="button">不想去 <span id="voteNo">0</span></button>
-            </article>
-          </section>
-
-          <section class="screen" id="screen-me" aria-label="我的">
-            <header class="app-header compact">
-              <div>
-                <span class="muted">旅行画像</span>
-                <h2>我的偏好</h2>
-              </div>
-              <button class="secondary-action" type="button">重诊断</button>
-            </header>
-
-            <article class="radar-card">
-              <div class="radar" aria-hidden="true">
-                <span></span>
-              </div>
-              <div>
-                <span class="tag solid">行为记忆</span>
-                <h3>小众目的地探索者</h3>
-                <p>你多次删除高排队景点，并收藏本地小店，系统会降低热门打卡权重。</p>
-              </div>
-            </article>
-
-            <article class="privacy-card">
-              <h3>共享权限</h3>
-              <div class="privacy-options">
-                <button class="active" data-privacy="仅自己：完整行程与私密备注只对本人可见。" type="button">仅自己</button>
-                <button data-privacy="旅伴可见：显示时间地点，隐藏个人备注与证件信息。" type="button">旅伴可见</button>
-                <button data-privacy="公开分享：自动脱敏酒店、航班与身份证信息。" type="button">公开分享</button>
-              </div>
-              <p id="privacyText">仅自己：完整行程与私密备注只对本人可见。</p>
-            </article>
-
-            <article class="story-card">
-              <span class="tag">旅行结束后</span>
-              <h3>自动生成实测行程卡</h3>
-              <p>系统会整理路线、照片与评价，生成可公开脱敏的青岛三日卡片。</p>
-            </article>
-          </section>
-
-          <nav class="bottom-nav" aria-label="底部导航">
-            <button class="active" data-screen="explore" type="button">探索</button>
-            <button data-screen="trip" type="button">行程</button>
-            <button class="ai-tab" data-screen="chat" type="button">AI</button>
-            <button data-screen="collab" type="button">协作</button>
-            <button data-screen="me" type="button">我的</button>
-          </nav>
         </div>
       </section>
     </main>
